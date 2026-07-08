@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Tradeasi",
+    "slug": "tradeasi",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "tradeasi",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#08090E",
+    "splash": {
+      "backgroundColor": "#08090E",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "xyz.tradeasi.app"
+    },
+    "android": {
+      "package": "xyz.tradeasi.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#08090E"
+      },
+      "permissions": ["CAMERA"]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        { "cameraPermission": "Tradeasi uses the camera to scan payment QR codes." }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "apiUrl": "https://api.tradeasi.xyz",
+      "arcChainId": 5042002,
+      "arcRpcUrl": "https://rpc.testnet.arc.network",
+      "arcExplorer": "https://testnet.arcscan.app"
+    }
+  }
+}
