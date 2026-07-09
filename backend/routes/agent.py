@@ -1,5 +1,12 @@
-"""Agent action log + manual scan trigger (judges won't wait 60 seconds)."""
-from fastapi import APIRouter
+"""Agent action log + scan triggers.
+
+/scan is the manual trigger (Agent tab button — judges won't wait for cron).
+/cron is what Vercel Cron hits on a schedule; Vercel auto-sends
+`Authorization: Bearer <CRON_SECRET>` for cron-triggered requests when the
+CRON_SECRET env var is set, so we verify against that."""
+import os
+
+from fastapi import APIRouter, Header, HTTPException
 
 import db
 from agent import optimizer, scheduler
@@ -24,4 +31,12 @@ def insights(address: str):
 
 @router.post("/scan")
 def manual_scan():
+    return scheduler.scan_cycle()
+
+
+@router.get("/cron")
+def cron_scan(authorization: str | None = Header(None)):
+    secret = os.environ.get("CRON_SECRET")
+    if not secret or authorization != f"Bearer {secret}":
+        raise HTTPException(401, "Unauthorized")
     return scheduler.scan_cycle()

@@ -1,6 +1,7 @@
-"""APScheduler polling loop — the agent's heartbeat. Every AGENT_POLL_SECONDS
-it assesses pending invoices, settles delivered ones, flags overdue advances,
-and sweeps idle balances. The Agent tab exposes a manual trigger for demos."""
+"""The agent's heartbeat — assesses pending invoices, settles delivered ones,
+flags overdue advances, and sweeps idle balances. Triggered by Vercel Cron
+(/api/agent/cron) on a schedule, or on demand via the Agent tab's manual
+scan button (/api/agent/scan) — both call scan_cycle() directly."""
 import logging
 import time
 
@@ -67,13 +68,3 @@ def scan_cycle() -> dict:
     if any(v for v in summary.values()):
         db.log_agent("scan_cycle", f"Cycle complete: {summary}")
     return summary
-
-
-def start(app):
-    from apscheduler.schedulers.background import BackgroundScheduler
-
-    scheduler = BackgroundScheduler()
-    scheduler.add_job(scan_cycle, "interval", seconds=config.AGENT_POLL_SECONDS, id="agent_scan")
-    scheduler.start()
-    log.info("Agent polling loop started (every %ss)", config.AGENT_POLL_SECONDS)
-    return scheduler

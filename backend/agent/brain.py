@@ -54,7 +54,15 @@ def _ask(prompt: str, max_tokens: int = 600) -> dict | None:
                 timeout=30,
             )
             if r.status_code == 429 and attempt < 2:
-                time.sleep(float(r.headers.get("retry-after", 2 ** attempt)))
+                # Cap the wait regardless of what Groq's retry-after suggests —
+                # under heavy throttling this can be tens of seconds or more,
+                # which would block the HTTP request handler for too long.
+                # Fall back to the rule-based path quickly instead.
+                try:
+                    suggested = float(r.headers.get("retry-after", 2 ** attempt))
+                except ValueError:
+                    suggested = 2 ** attempt
+                time.sleep(min(suggested, 2.0))
                 continue
             r.raise_for_status()
             text = r.json()["choices"][0]["message"]["content"].strip()

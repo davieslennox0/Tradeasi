@@ -35,7 +35,7 @@ def send(body: PaymentSend):
         conn.execute("UPDATE balances SET available = available - ? WHERE address = ?", (body.amount_usdc, sender))
         conn.execute(
             "INSERT INTO balances (address, available) VALUES (?, ?) "
-            "ON CONFLICT(address) DO UPDATE SET available = available + ?",
+            "ON CONFLICT(address) DO UPDATE SET available = balances.available + ?",
             (recipient, body.amount_usdc - fx_fee, body.amount_usdc - fx_fee),
         )
         cur = conn.execute(

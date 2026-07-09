@@ -28,7 +28,6 @@ CIRCLE_API_KEY = os.getenv("CIRCLE_API_KEY", "")
 CIRCLE_APP_ID = os.getenv("CIRCLE_APP_ID", "")
 
 PORT = int(os.getenv("PORT", "8004"))
-DATABASE_PATH = os.getenv("DATABASE_PATH", str(Path(__file__).resolve().parent / "tradeasi.db"))
 
 DISPUTE_WINDOW_SECONDS = int(os.getenv("DISPUTE_WINDOW_SECONDS", "72"))
 AGENT_POLL_SECONDS = int(os.getenv("AGENT_POLL_SECONDS", "60"))

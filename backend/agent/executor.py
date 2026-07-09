@@ -44,7 +44,7 @@ def execute_contract_payment(contract_id: int, units: int) -> dict:
         conn.execute("UPDATE balances SET available = available - ? WHERE address = ?", (gross, c["payer"]))
         conn.execute(
                 "INSERT INTO balances (address, available) VALUES (?, ?) "
-                "ON CONFLICT(address) DO UPDATE SET available = available + ?",
+                "ON CONFLICT(address) DO UPDATE SET available = balances.available + ?",
                 (c["payee"], net, net),
         )
     db.log_agent(
@@ -79,7 +79,7 @@ def settle_invoice(invoice_id: int) -> dict:
         )
         # Seller receives holdback + collateral back; buyer pays the full amount
         conn.execute(
-            "UPDATE balances SET available = available + ?, escrow = MAX(0, escrow - ?) WHERE address = ?",
+            "UPDATE balances SET available = available + ?, escrow = GREATEST(0, escrow - ?) WHERE address = ?",
             (inv["holdback"] + inv["collateral"], inv["holdback"] + inv["collateral"], inv["seller"]),
         )
         conn.execute("UPDATE balances SET available = available - ? WHERE address = ?", (inv["amount"], inv["buyer"]))

@@ -18,3 +18,6 @@ venv/
 
 .DS_Store
 .claude/
+.vercel
+.env*
+.agents/

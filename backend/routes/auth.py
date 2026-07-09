@@ -62,9 +62,13 @@ def register(body: BusinessRegister):
                VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
             (address, handle, body.name, body.business_type, body.country, body.home_currency, wallet_id, now),
         )
-        conn.execute("INSERT OR IGNORE INTO balances (address, available, escrow) VALUES (?, 0, 0)", (address,))
         conn.execute(
-            "INSERT OR IGNORE INTO credit_profiles (address, score, updated_at) VALUES (?, 500, ?)", (address, now)
+            "INSERT INTO balances (address, available, escrow) VALUES (?, 0, 0) ON CONFLICT (address) DO NOTHING",
+            (address,),
+        )
+        conn.execute(
+            "INSERT INTO credit_profiles (address, score, updated_at) VALUES (?, 500, ?) ON CONFLICT (address) DO NOTHING",
+            (address, now),
         )
     db.log_agent("business_registered", f"@{handle} ({body.name}) onboarded with wallet {address[:10]}…", address)
     return {"address": address, "handle": handle, "circle_wallet_id": wallet_id}

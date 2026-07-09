@@ -40,7 +40,7 @@ def sweep_if_idle(address: str) -> float:
         conn.execute(
             """INSERT INTO yield_positions (address, principal, apy, last_accrual)
                VALUES (?, ?, ?, ?)
-               ON CONFLICT(address) DO UPDATE SET principal = principal + ?, last_accrual = ?""",
+               ON CONFLICT(address) DO UPDATE SET principal = yield_positions.principal + ?, last_accrual = ?""",
             (address, sweep_amount, config.YIELD_APY_PASSTHROUGH, now, sweep_amount, now),
         )
     db.log_agent(
