@@ -4,7 +4,7 @@ import { Linking, Switch, Text, View } from "react-native";
 import { api } from "@/lib/api";
 import { BRIDGE_URL } from "@/lib/cctp";
 import { setAutoSweep } from "@/lib/usyc";
-import { Button, Divider, Screen, SummaryRow } from "@/components/ui";
+import { Button, Card, SectionLabel, Screen, SummaryRow } from "@/components/ui";
 import { useAuth } from "@/store/auth";
 
 export default function SettingsTab() {
@@ -27,41 +27,48 @@ export default function SettingsTab() {
 
   return (
     <Screen>
-      <Text className="text-ink font-semibold mb-2">Business</Text>
-      <SummaryRow label="Handle" value={`@${business.handle}`} />
-      <SummaryRow label="Wallet" value={`${business.address.slice(0, 6)}…${business.address.slice(-4)}`} />
-      <SummaryRow label="Country" value={business.country} />
-      <SummaryRow label="Currency" value={business.home_currency} />
-      <Divider />
+      <SectionLabel>Business</SectionLabel>
+      <Card>
+        <SummaryRow label="Handle" value={`@${business.handle}`} />
+        <SummaryRow label="Wallet" value={`${business.address.slice(0, 6)}…${business.address.slice(-4)}`} />
+        <SummaryRow label="Country" value={business.country} />
+        <SummaryRow label="Currency" value={business.home_currency} />
+      </Card>
 
-      <Text className="text-ink font-semibold mb-2">Account Tier</Text>
-      <SummaryRow label="Current plan" value={tier[0].toUpperCase() + tier.slice(1)} />
-      {tier !== "enterprise" && (
+      <SectionLabel>Account Tier</SectionLabel>
+      <Card>
+        <SummaryRow label="Current plan" value={tier[0].toUpperCase() + tier.slice(1)} />
+        {tier !== "enterprise" && (
+          <Button
+            icon="arrow-up-circle"
+            label={tier === "starter" ? "Upgrade to Growth $49/mo" : "Upgrade to Enterprise $199/mo"}
+            variant="secondary"
+            onPress={upgrade}
+          />
+        )}
+      </Card>
+
+      <SectionLabel>Yield</SectionLabel>
+      <Card>
+        <View className="flex-row justify-between items-center">
+          <Text className="text-muted text-sm">Auto-sweep to USYC</Text>
+          <Switch value={autoSweep} onValueChange={toggleSweep} trackColor={{ true: "#5B6EF5", false: "#20232F" }} />
+        </View>
+        <Text className="text-success text-sm font-monoMedium mt-2">Earning 3.5% APY</Text>
+      </Card>
+
+      <SectionLabel>Bridge</SectionLabel>
+      <Card>
         <Button
-          label={tier === "starter" ? "Upgrade to Growth $49/mo" : "Upgrade to Enterprise $199/mo"}
+          icon="link"
+          label="Bring USDC from other chain (CCTP)"
           variant="secondary"
-          onPress={upgrade}
+          onPress={() => Linking.openURL(BRIDGE_URL)}
         />
-      )}
-      <Divider />
-
-      <Text className="text-ink font-semibold mb-2">Yield</Text>
-      <View className="flex-row justify-between items-center py-1">
-        <Text className="text-muted text-sm">Auto-sweep to USYC</Text>
-        <Switch value={autoSweep} onValueChange={toggleSweep} trackColor={{ true: "#3B6FE8" }} />
-      </View>
-      <Text className="text-success text-sm font-mono">Earning 3.5% APY</Text>
-      <Divider />
-
-      <Text className="text-ink font-semibold mb-2">Bridge</Text>
-      <Button
-        label="Bring USDC from other chain (CCTP)"
-        variant="secondary"
-        onPress={() => Linking.openURL(BRIDGE_URL)}
-      />
-      <Divider />
+      </Card>
 
       <Button
+        icon="log-out"
         label="Sign Out"
         variant="danger"
         onPress={() => {

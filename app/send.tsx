@@ -2,7 +2,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Text, View } from "react-native";
 import { CurrencyFlag } from "@/components/CurrencyFlag";
-import { Button, Divider, Input, Label, Screen, SummaryRow } from "@/components/ui";
+import { Button, Card, Input, Label, Screen, SummaryRow } from "@/components/ui";
 import { sendPayment } from "@/lib/gateway";
 import { CURRENCIES, getQuote } from "@/lib/stablefx";
 import type { FxQuote } from "@/lib/stablefx";
@@ -65,7 +65,7 @@ export default function Send() {
       </View>
 
       {quote && (
-        <View className="bg-surface border border-border rounded-xl p-4 mt-4">
+        <Card className="mt-4">
           <Text className="text-muted text-xs mb-2">FX Rate (live)</Text>
           <SummaryRow label={`1 USDC =`} value={`${quote.rate.toFixed(4)} ${quote.to_currency}`} />
           <SummaryRow label="You pay" value={`$${quote.amount_usdc.toLocaleString()} USDC`} />
@@ -75,13 +75,15 @@ export default function Send() {
             accent
           />
           <SummaryRow label="FX fee" value="0.6%" />
-        </View>
+        </Card>
       )}
 
       <Label>Reference</Label>
       <Input value={reference} onChangeText={setReference} placeholder="Invoice #, PO, note…" />
 
       <Button
+        variant="gradient"
+        icon="send"
         label="Send Now"
         onPress={submit}
         loading={sending}

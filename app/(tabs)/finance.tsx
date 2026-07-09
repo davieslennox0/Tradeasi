@@ -3,7 +3,7 @@ import { useCallback } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { CreditMeter } from "@/components/CreditMeter";
 import { InvoiceCard } from "@/components/InvoiceCard";
-import { Button, Screen } from "@/components/ui";
+import { Button, Card, SectionLabel, Screen } from "@/components/ui";
 import { useAuth } from "@/store/auth";
 import { useFinance } from "@/store/finance";
 
@@ -24,20 +24,19 @@ export default function FinanceTab() {
 
   return (
     <Screen>
-      <TouchableOpacity
-        onPress={() => router.push("/credit-passport")}
-        className="bg-surface border border-border rounded-2xl p-5 items-center"
-      >
-        <Text className="text-muted text-sm self-start mb-2">Credit Score</Text>
-        <CreditMeter score={credit?.score ?? 500} />
-        <Text className="text-primary text-sm mt-2">
-          {credit?.advance_rate ?? 80}% advance rate unlocked
-        </Text>
+      <TouchableOpacity onPress={() => router.push("/credit-passport")} activeOpacity={0.8}>
+        <Card className="items-center py-6">
+          <Text className="text-muted text-sm self-start mb-2">Credit Score</Text>
+          <CreditMeter score={credit?.score ?? 500} />
+          <Text className="text-primary text-sm font-medium mt-2">
+            {credit?.advance_rate ?? 80}% advance rate unlocked
+          </Text>
+        </Card>
       </TouchableOpacity>
 
-      <Button label="+ New Invoice Advance" onPress={() => router.push("/invoice-new")} />
+      <Button variant="gradient" icon="plus" label="New Invoice Advance" onPress={() => router.push("/invoice-new")} />
 
-      <Text className="text-ink font-semibold mt-6 mb-3">Active Invoices</Text>
+      <SectionLabel>Active Invoices</SectionLabel>
       {active.length === 0 && <Text className="text-muted text-sm">No active invoices.</Text>}
       {active.map((inv) => (
         <InvoiceCard
@@ -49,7 +48,7 @@ export default function FinanceTab() {
 
       {past.length > 0 && (
         <View>
-          <Text className="text-ink font-semibold mt-4 mb-3">History</Text>
+          <SectionLabel>History</SectionLabel>
           {past.map((inv) => (
             <InvoiceCard
               key={inv.id}

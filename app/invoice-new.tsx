@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { useState } from "react";
 import { Alert, Text, View } from "react-native";
-import { Button, Input, Label, Screen, SummaryRow } from "@/components/ui";
+import { Button, Card, Input, Label, Screen, SummaryRow } from "@/components/ui";
 import { useAuth } from "@/store/auth";
 import { useFinance } from "@/store/finance";
 
@@ -64,15 +64,17 @@ export default function InvoiceNew() {
       />
 
       {value > 0 && (
-        <View className="bg-surface border border-border rounded-xl p-4 mt-5">
+        <Card className="mt-5">
           <SummaryRow label="Your advance rate" value={`${rate}%`} />
           <SummaryRow label="You receive now" value={`$${advance.toLocaleString()}`} accent />
           <SummaryRow label="Held in escrow" value={`$${holdback.toLocaleString()}`} />
           <SummaryRow label="Tradeasi fee (2%)" value={`$${fee.toLocaleString()}`} />
-        </View>
+        </Card>
       )}
 
       <Button
+        variant="gradient"
+        icon="check"
         label="Submit for Assessment"
         onPress={submit}
         loading={submitting}

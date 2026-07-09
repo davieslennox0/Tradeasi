@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Alert, Text, View } from "react-native";
 import { CurrencyFlag } from "@/components/CurrencyFlag";
-import { Button, Input, Label, Screen, SummaryRow } from "@/components/ui";
+import { Button, Card, Input, Label, SectionLabel, Screen, SummaryRow } from "@/components/ui";
 import { convert, CURRENCIES, getQuote, getRates } from "@/lib/stablefx";
 import type { FxQuote, FxRates } from "@/lib/stablefx";
 import { useAuth } from "@/store/auth";
@@ -58,7 +58,7 @@ export default function FxConvert() {
       </View>
 
       {quote && (
-        <View className="bg-surface border border-border rounded-xl p-4 mt-5">
+        <Card className="mt-5">
           <SummaryRow label="Rate" value={`1 USDC = ${quote.rate.toFixed(4)} ${currency}`} />
           <SummaryRow label="Fee (0.6%)" value={`$${quote.fee_usdc.toFixed(2)}`} />
           <SummaryRow
@@ -66,14 +66,14 @@ export default function FxConvert() {
             value={`${quote.recipient_amount.toLocaleString(undefined, { maximumFractionDigits: 2 })} ${currency}`}
             accent
           />
-        </View>
+        </Card>
       )}
 
-      <Button label="Convert via StableFX" onPress={submit} loading={converting} disabled={!quote} />
+      <Button variant="gradient" icon="refresh-cw" label="Convert via StableFX" onPress={submit} loading={converting} disabled={!quote} />
 
       {rates && (
         <View className="mt-8">
-          <Text className="text-ink font-semibold mb-2">Live Rates</Text>
+          <SectionLabel>Live Rates</SectionLabel>
           {Object.entries(rates.rates).map(([cur, rate]) => (
             <SummaryRow key={cur} label={`USD → ${cur}`} value={rate.toFixed(4)} />
           ))}

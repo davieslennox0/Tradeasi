@@ -3,7 +3,7 @@ import { useCallback } from "react";
 import { Text, View } from "react-native";
 import { ContractCard } from "@/components/ContractCard";
 import { TransactionRow } from "@/components/TransactionRow";
-import { Button, Screen } from "@/components/ui";
+import { Button, SectionLabel, Screen } from "@/components/ui";
 import { useAuth } from "@/store/auth";
 import { usePay } from "@/store/pay";
 
@@ -23,14 +23,14 @@ export default function PayTab() {
     <Screen>
       <View className="flex-row gap-3">
         <View className="flex-1">
-          <Button label="Send Payment" onPress={() => router.push("/send")} />
+          <Button icon="send" label="Send Payment" onPress={() => router.push("/send")} />
         </View>
         <View className="flex-1">
-          <Button label="New Contract" variant="secondary" onPress={() => router.push("/contract-new")} />
+          <Button icon="file-plus" label="New Contract" variant="secondary" onPress={() => router.push("/contract-new")} />
         </View>
       </View>
 
-      <Text className="text-ink font-semibold mt-6 mb-3">Supplier Contracts</Text>
+      <SectionLabel>Supplier Contracts</SectionLabel>
       {contracts.length === 0 && (
         <Text className="text-muted text-sm">
           No contracts yet. Deploy one to automate supplier payments — the agent pays on
@@ -45,7 +45,7 @@ export default function PayTab() {
         />
       ))}
 
-      <Text className="text-ink font-semibold mt-6 mb-1">Recent Payments</Text>
+      <SectionLabel>Recent Payments</SectionLabel>
       {payments.slice(0, 10).map((p) => (
         <TransactionRow key={p.id} payment={p} address={business.address} />
       ))}

@@ -22,7 +22,7 @@ export function EscrowTimeline({ status }: { status: string }) {
           <View className="flex-row items-center w-full">
             <View className={`flex-1 h-0.5 ${i === 0 ? "bg-transparent" : i <= current ? (disputed ? "bg-danger" : "bg-primary") : "bg-border"}`} />
             <View
-              className={`w-4 h-4 rounded-full border-2 ${
+              className={`w-[18px] h-[18px] rounded-full border-2 ${
                 i <= current
                   ? disputed
                     ? "bg-danger border-danger"
@@ -32,7 +32,7 @@ export function EscrowTimeline({ status }: { status: string }) {
             />
             <View className={`flex-1 h-0.5 ${i === STAGES.length - 1 ? "bg-transparent" : i < current ? (disputed ? "bg-danger" : "bg-primary") : "bg-border"}`} />
           </View>
-          <Text className={`text-xs mt-1 ${i <= current ? "text-ink" : "text-muted"}`}>
+          <Text className={`text-xs mt-1.5 font-medium ${i <= current ? "text-ink" : "text-muted"}`}>
             {disputed && i === 2 ? "Disputed" : stage}
           </Text>
         </View>

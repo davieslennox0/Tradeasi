@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { Alert, Text, View } from "react-native";
+import { Alert, Text, TouchableOpacity, View } from "react-native";
 import { CurrencyFlag } from "@/components/CurrencyFlag";
 import { Button, Input, Label, Screen, Title } from "@/components/ui";
 import { useAuth } from "@/store/auth";
@@ -52,12 +52,18 @@ export default function Onboard() {
       <Label>Business type</Label>
       <View className="flex-row flex-wrap gap-2">
         {TYPES.map((t) => (
-          <Button
+          <TouchableOpacity
             key={t}
-            label={t}
-            variant={businessType === t ? "primary" : "secondary"}
             onPress={() => setBusinessType(t)}
-          />
+            activeOpacity={0.8}
+            className={`px-4 py-2 rounded-full border capitalize ${
+              businessType === t ? "bg-primary border-primary" : "bg-surface border-border"
+            }`}
+          >
+            <Text className={`text-sm font-medium ${businessType === t ? "text-white" : "text-ink"}`}>
+              {t}
+            </Text>
+          </TouchableOpacity>
         ))}
       </View>
 
@@ -69,6 +75,7 @@ export default function Onboard() {
       </View>
 
       <Button
+        variant="gradient"
         label="Create Account"
         onPress={submit}
         loading={loading}

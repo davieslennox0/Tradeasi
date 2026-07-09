@@ -1,7 +1,8 @@
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Text, View } from "react-native";
-import { Button, Input, Label, Screen, SummaryRow, Title } from "@/components/ui";
+import Feather from "@expo/vector-icons/Feather";
+import { Button, Card, Input, Label, Screen, SummaryRow, Title } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/store/auth";
 
@@ -51,12 +52,15 @@ export default function DisputeScreen() {
       <Title>Dispute #{id}</Title>
 
       {dispute?.status === "resolved" ? (
-        <View className="bg-surface border border-border rounded-xl p-4">
-          <Text className="text-ink font-semibold mb-2">⚖️ Agent Ruling</Text>
+        <Card>
+          <View className="flex-row items-center mb-2">
+            <Feather name="shield" size={16} color="#EAB308" style={{ marginRight: 8 }} />
+            <Text className="text-ink font-display">Agent Ruling</Text>
+          </View>
           <SummaryRow label="Winner" value={dispute.winner ?? "—"} accent />
           <SummaryRow label="Confidence" value={`${dispute.confidence ?? "—"}%`} />
           <Text className="text-ink text-sm mt-3 italic">“{dispute.ruling}”</Text>
-        </View>
+        </Card>
       ) : (
         <View>
           <Text className="text-muted text-sm">
@@ -87,6 +91,8 @@ export default function DisputeScreen() {
           />
 
           <Button
+            variant="gradient"
+            icon="check"
             label="Submit Evidence"
             onPress={submit}
             loading={submitting}

@@ -32,7 +32,7 @@ export default function Login() {
         autoCapitalize="none"
         autoCorrect={false}
       />
-      <Button label="Sign In" onPress={submit} loading={loading} disabled={!address.trim()} />
+      <Button variant="gradient" label="Sign In" onPress={submit} loading={loading} disabled={!address.trim()} />
     </Screen>
   );
 }

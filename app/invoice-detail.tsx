@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { EscrowTimeline } from "@/components/EscrowTimeline";
-import { Button, Divider, Screen, SummaryRow, Title } from "@/components/ui";
+import { Button, Card, Divider, Screen, SummaryRow, Title } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/store/auth";
 import type { Invoice } from "@/store/finance";
@@ -45,7 +45,7 @@ export default function InvoiceDetail() {
       <Title>INV-{String(invoice.id).padStart(3, "0")}</Title>
       <EscrowTimeline status={invoice.status} />
 
-      <View className="bg-surface border border-border rounded-xl p-4">
+      <Card>
         <SummaryRow label="Amount" value={`$${invoice.amount.toLocaleString()}`} />
         <SummaryRow label="Advance rate" value={`${invoice.advance_rate}%`} />
         <SummaryRow label="Advanced" value={`$${invoice.advance.toLocaleString()}`} accent />
@@ -58,17 +58,17 @@ export default function InvoiceDetail() {
           value={new Date(invoice.deadline * 1000).toLocaleDateString()}
         />
         <SummaryRow label="Status" value={invoice.status} />
-      </View>
+      </Card>
 
       {invoice.description ? (
         <Text className="text-muted text-sm mt-4">{invoice.description}</Text>
       ) : null}
 
       {isBuyer && invoice.status === "advanced" && (
-        <Button label="Confirm Delivery" onPress={confirmDelivery} />
+        <Button variant="gradient" icon="check" label="Confirm Delivery" onPress={confirmDelivery} />
       )}
       {["advanced", "delivered"].includes(invoice.status) && (
-        <Button label="Raise Dispute" variant="danger" onPress={raiseDispute} />
+        <Button icon="alert-triangle" label="Raise Dispute" variant="danger" onPress={raiseDispute} />
       )}
     </Screen>
   );

@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { useState } from "react";
 import { Alert, Text, View } from "react-native";
-import { Button, Input, Label, Screen, SummaryRow } from "@/components/ui";
+import { Button, Card, Input, Label, Screen, SummaryRow } from "@/components/ui";
 import { useAuth } from "@/store/auth";
 import { usePay } from "@/store/pay";
 
@@ -75,13 +75,15 @@ export default function ContractNew() {
       />
 
       {exposure > 0 && (
-        <View className="bg-surface border border-border rounded-xl p-4 mt-5">
+        <Card className="mt-5">
           <SummaryRow label="Max exposure per cycle" value={`$${exposure.toLocaleString()}`} />
           <SummaryRow label="Execution fee" value="0.3%" />
-        </View>
+        </Card>
       )}
 
       <Button
+        variant="gradient"
+        icon="check"
         label="Deploy Contract"
         onPress={submit}
         loading={deploying}

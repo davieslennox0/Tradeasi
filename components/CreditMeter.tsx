@@ -34,17 +34,17 @@ export function CreditMeter({
     return `M ${s.x} ${s.y} A ${r} ${r} 0 ${large} 1 ${e.x} ${e.y}`;
   };
 
-  const color = clamped >= 700 ? "#16A34A" : clamped >= 500 ? "#3B6FE8" : "#CA8A04";
+  const color = clamped >= 700 ? "#22C55E" : clamped >= 500 ? "#5B6EF5" : "#EAB308";
 
   return (
     <View style={{ width: size, height: size }} className="items-center justify-center">
       <Svg width={size} height={size} style={{ position: "absolute" }}>
-        <Path d={arcPath(startAngle, startAngle + sweep)} stroke="#1E2130" strokeWidth={mini ? 4 : 8} fill="none" strokeLinecap="round" />
+        <Path d={arcPath(startAngle, startAngle + sweep)} stroke="#20232F" strokeWidth={mini ? 4 : 8} fill="none" strokeLinecap="round" />
         {fraction > 0 && (
           <Path d={arcPath(startAngle, startAngle + sweep * fraction)} stroke={color} strokeWidth={mini ? 4 : 8} fill="none" strokeLinecap="round" />
         )}
       </Svg>
-      <Text className={`text-ink font-mono font-semibold ${mini ? "text-sm" : "text-3xl"}`}>
+      <Text className={`text-ink font-monoMedium ${mini ? "text-sm" : "text-3xl"}`}>
         {clamped}
       </Text>
       {!mini && <Text className="text-muted text-xs">/850</Text>}

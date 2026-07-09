@@ -25,12 +25,13 @@ export function CurrencyFlag({
   return (
     <TouchableOpacity
       onPress={onPress}
-      className={`flex-row items-center px-3 py-1.5 rounded-full border mr-2 ${
+      activeOpacity={0.8}
+      className={`flex-row items-center px-3.5 py-2 rounded-full border mr-2 ${
         selected ? "bg-primary border-primary" : "bg-surface border-border"
       }`}
     >
-      <Text className="mr-1">{FLAGS[currency] ?? "🌐"}</Text>
-      <Text className={`text-sm font-mono ${selected ? "text-white" : "text-ink"}`}>
+      <Text className="mr-1.5">{FLAGS[currency] ?? "🌐"}</Text>
+      <Text className={`text-sm font-monoMedium ${selected ? "text-white" : "text-ink"}`}>
         {currency}
       </Text>
     </TouchableOpacity>

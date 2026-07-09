@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { CreditMeter } from "@/components/CreditMeter";
-import { Divider, Screen, SummaryRow } from "@/components/ui";
+import { Card, SectionLabel, Screen, SummaryRow } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/store/auth";
 import type { CreditProfile } from "@/store/finance";
@@ -31,16 +31,15 @@ export default function CreditPassport() {
         </Text>
       </View>
 
-      <View className="bg-surface border border-border rounded-xl p-4">
+      <Card>
         <SummaryRow label="Advance rate unlocked" value={`${passport.advance_rate}%`} accent />
         <SummaryRow label="Invoices settled" value={String(passport.settled)} />
         <SummaryRow label="Defaults" value={String(passport.defaulted)} />
         <SummaryRow label="Total volume" value={`$${passport.total_volume.toLocaleString()}`} />
         <SummaryRow label="Standing" value={passport.blacklisted ? "Blacklisted" : "Good"} />
-      </View>
+      </Card>
 
-      <Divider />
-      <Text className="text-ink font-semibold mb-3">History</Text>
+      <SectionLabel>History</SectionLabel>
       {passport.history.length === 0 && (
         <Text className="text-muted text-sm">
           No credit events yet — settle your first invoice to start building.

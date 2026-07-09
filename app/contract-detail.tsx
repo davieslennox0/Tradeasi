@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Text, View } from "react-native";
-import { Button, Divider, Screen, SummaryRow, Title } from "@/components/ui";
+import { Button, Card, Screen, SectionLabel, SummaryRow, Title } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/store/auth";
 import type { SupplierContract } from "@/store/pay";
@@ -50,7 +50,7 @@ export default function ContractDetail() {
     <Screen>
       <Title>{contract.description || `Contract #${contract.id}`}</Title>
 
-      <View className="bg-surface border border-border rounded-xl p-4">
+      <Card>
         <SummaryRow label="Supplier" value={`${contract.payee.slice(0, 12)}…`} />
         <SummaryRow label="Price per unit" value={`$${contract.price_per_unit}`} />
         <SummaryRow label="Max units/cycle" value={String(contract.max_units_per_cycle)} />
@@ -59,9 +59,9 @@ export default function ContractDetail() {
           value={`${contract.units_this_cycle}/${contract.max_units_per_cycle} units`}
         />
         <SummaryRow label="Status" value={contract.status} />
-      </View>
+      </Card>
 
-      <Text className="text-ink font-semibold mt-6 mb-2">Execution History</Text>
+      <SectionLabel>Execution History</SectionLabel>
       {contract.executions.length === 0 && (
         <Text className="text-muted text-sm">No executions yet this cycle.</Text>
       )}
@@ -78,13 +78,14 @@ export default function ContractDetail() {
 
       {contract.status !== "terminated" && (
         <View>
-          <Button label="Simulate Delivery Confirmation (demo)" onPress={simulateDelivery} />
+          <Button icon="package" label="Simulate Delivery Confirmation (demo)" onPress={simulateDelivery} />
           <Button
+            icon={contract.status === "active" ? "pause" : "play"}
             label={contract.status === "active" ? "Pause Contract" : "Resume Contract"}
             variant="secondary"
             onPress={toggle}
           />
-          <Button label="Terminate" variant="danger" onPress={terminate} />
+          <Button icon="trash-2" label="Terminate" variant="danger" onPress={terminate} />
         </View>
       )}
     </Screen>
