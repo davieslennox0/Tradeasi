@@ -13,8 +13,9 @@ type AuthState = {
     business_type: string;
     country: string;
     home_currency: string;
+    access_code: string;
   }) => Promise<void>;
-  signIn: (address: string) => Promise<void>;
+  signIn: (handle: string, access_code: string) => Promise<void>;
   signOut: () => void;
 };
 
@@ -26,8 +27,8 @@ export const useAuth = create<AuthState>((set) => ({
   register: async (input) => {
     set({ loading: true, error: null });
     try {
-      const { address } = await registerBusiness(input);
-      const business = await login(address);
+      await registerBusiness(input);
+      const business = await login(input.handle, input.access_code);
       set({ business, loading: false });
     } catch (e) {
       set({ error: String(e), loading: false });
@@ -35,10 +36,10 @@ export const useAuth = create<AuthState>((set) => ({
     }
   },
 
-  signIn: async (address) => {
+  signIn: async (handle, access_code) => {
     set({ loading: true, error: null });
     try {
-      const business = await login(address);
+      const business = await login(handle, access_code);
       set({ business, loading: false });
     } catch (e) {
       set({ error: String(e), loading: false });

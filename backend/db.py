@@ -24,8 +24,11 @@ CREATE TABLE IF NOT EXISTS businesses (
     tier TEXT DEFAULT 'starter',
     circle_wallet_id TEXT,
     auto_sweep INTEGER DEFAULT 1,
+    access_code_hash TEXT,
     created_at DOUBLE PRECISION
 );
+
+ALTER TABLE businesses ADD COLUMN IF NOT EXISTS access_code_hash TEXT;
 
 CREATE TABLE IF NOT EXISTS invoices (
     id SERIAL PRIMARY KEY,

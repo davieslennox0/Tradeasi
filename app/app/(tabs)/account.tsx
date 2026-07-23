@@ -1,8 +1,9 @@
 import Feather from "@expo/vector-icons/Feather";
 import { router, useFocusEffect } from "expo-router";
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { BalanceCard } from "@/components/BalanceCard";
+import { LivePulse } from "@/components/LivePulse";
 import { TransactionRow } from "@/components/TransactionRow";
 import { SectionLabel, Screen } from "@/components/ui";
 import { YieldBadge } from "@/components/YieldBadge";
@@ -19,11 +20,20 @@ export default function AccountTab() {
     }, [business]),
   );
 
+  useEffect(() => {
+    if (!business) return;
+    const id = setInterval(() => refresh(business.address), 8000);
+    return () => clearInterval(id);
+  }, [business]);
+
   if (!business) return null;
 
   return (
     <Screen>
-      <Text className="text-muted text-sm mb-3">{business.name}</Text>
+      <View className="flex-row items-center justify-between mb-3">
+        <Text className="text-muted text-sm">{business.name}</Text>
+        <LivePulse />
+      </View>
       <BalanceCard
         total={account?.total ?? 0}
         available={account?.available ?? 0}
@@ -33,9 +43,9 @@ export default function AccountTab() {
       />
 
       <View className="flex-row gap-3 mt-5">
-        <Action icon="arrow-up-right" label="Send" onPress={() => router.push("/send")} />
-        <Action icon="arrow-down-left" label="Receive" onPress={() => router.push("/receive")} />
-        <Action icon="refresh-cw" label="FX" onPress={() => router.push("/fx-convert")} />
+        <Action icon="arrow-up-right" label="Send" onPress={() => router.push("/app/send")} />
+        <Action icon="arrow-down-left" label="Receive" onPress={() => router.push("/app/receive")} />
+        <Action icon="refresh-cw" label="FX" onPress={() => router.push("/app/fx-convert")} />
       </View>
 
       <SectionLabel>Recent Transactions</SectionLabel>

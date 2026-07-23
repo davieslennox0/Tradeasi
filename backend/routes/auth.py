@@ -11,7 +11,7 @@ from fastapi import APIRouter, HTTPException
 import config
 import db
 from models.business import BusinessLogin, BusinessRegister
-from routes.helpers import demo_address, get_business
+from routes.helpers import demo_address, get_business, hash_access_code
 
 router = APIRouter(tags=["auth"])
 
@@ -56,11 +56,12 @@ def register(body: BusinessRegister):
             raise HTTPException(502, f"Circle wallet creation failed: {e}")
 
     now = time.time()
+    access_code_hash = hash_access_code(handle, body.access_code)
     with db.connect() as conn:
         conn.execute(
-            """INSERT INTO businesses (address, handle, name, business_type, country, home_currency, circle_wallet_id, created_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-            (address, handle, body.name, body.business_type, body.country, body.home_currency, wallet_id, now),
+            """INSERT INTO businesses (address, handle, name, business_type, country, home_currency, circle_wallet_id, access_code_hash, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (address, handle, body.name, body.business_type, body.country, body.home_currency, wallet_id, access_code_hash, now),
         )
         conn.execute(
             "INSERT INTO balances (address, available, escrow) VALUES (?, 0, 0) ON CONFLICT (address) DO NOTHING",
@@ -76,4 +77,13 @@ def register(body: BusinessRegister):
 
 @router.post("/login")
 def login(body: BusinessLogin):
-    return get_business(body.address)
+    handle = body.handle.lstrip("@")
+    with db.connect() as conn:
+        row = conn.execute(
+            "SELECT address, access_code_hash FROM businesses WHERE handle = ?", (handle,)
+        ).fetchone()
+    if row is None:
+        raise HTTPException(404, f"No business registered as @{handle}")
+    if row["access_code_hash"] != hash_access_code(handle, body.access_code):
+        raise HTTPException(401, "Incorrect username or security code")
+    return get_business(row["address"])

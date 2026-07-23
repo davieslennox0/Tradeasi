@@ -23,10 +23,11 @@ export async function registerBusiness(input: {
   business_type: string;
   country: string;
   home_currency: string;
+  access_code: string;
 }): Promise<{ address: string; handle: string }> {
   return api.post("/auth/register", input);
 }
 
-export async function login(address: string): Promise<Business> {
-  return api.post("/auth/login", { address });
+export async function login(handle: string, access_code: string): Promise<Business> {
+  return api.post("/auth/login", { handle, access_code });
 }

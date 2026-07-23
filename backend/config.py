@@ -27,6 +27,9 @@ AGENT_PRIVATE_KEY = os.getenv("AGENT_PRIVATE_KEY", "")
 CIRCLE_API_KEY = os.getenv("CIRCLE_API_KEY", "")
 CIRCLE_APP_ID = os.getenv("CIRCLE_APP_ID", "")
 
+# Pepper mixed into the hash of each business's login security code.
+ACCESS_CODE_PEPPER = os.getenv("ACCESS_CODE_PEPPER", "tradeasi-dev-pepper")
+
 PORT = int(os.getenv("PORT", "8004"))
 
 DISPUTE_WINDOW_SECONDS = int(os.getenv("DISPUTE_WINDOW_SECONDS", "72"))

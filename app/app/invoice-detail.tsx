@@ -37,7 +37,7 @@ export default function InvoiceDetail() {
     const res = await api.post<{ dispute_id: number }>(
       `/invoices/${invoice.id}/dispute?raised_by=${business.address}`,
     );
-    router.push({ pathname: "/dispute", params: { id: res.dispute_id, invoiceId: invoice.id } });
+    router.push({ pathname: "/app/dispute", params: { id: res.dispute_id, invoiceId: invoice.id } });
   };
 
   return (

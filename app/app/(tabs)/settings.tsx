@@ -73,7 +73,7 @@ export default function SettingsTab() {
         variant="danger"
         onPress={() => {
           signOut();
-          router.replace("/(auth)");
+          router.replace("/app/(auth)");
         }}
       />
     </Screen>

@@ -7,11 +7,13 @@ class BusinessRegister(BaseModel):
     business_type: str = "trading"
     country: str = "UAE"
     home_currency: str = "AED"
+    access_code: str = Field(min_length=6, max_length=6, pattern=r"^[0-9]{6}$")
     address: str | None = None  # wallet address; generated if absent (demo mode)
 
 
 class BusinessLogin(BaseModel):
-    address: str
+    handle: str
+    access_code: str = Field(min_length=6, max_length=6, pattern=r"^[0-9]{6}$")
 
 
 class TierUpdate(BaseModel):

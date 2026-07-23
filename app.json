@@ -25,7 +25,9 @@
     "web": {
       "bundler": "metro",
       "output": "single",
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "description": "Tradeasi is the operating account for SMEs trading across borders — invoice advances, multi-currency FX via StableFX, automatic USYC yield, and an on-chain credit passport, run by an autonomous AI back-office on Arc.",
+      "themeColor": "#08090E"
     },
     "plugins": [
       "expo-router",

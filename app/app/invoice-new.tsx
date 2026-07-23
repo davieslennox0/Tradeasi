@@ -34,7 +34,7 @@ export default function InvoiceNew() {
         deadline: Date.now() / 1000 + (parseInt(days, 10) || 30) * 86400,
         description,
       });
-      router.replace({ pathname: "/invoice-detail", params: { id } });
+      router.replace({ pathname: "/app/invoice-detail", params: { id } });
     } catch (e) {
       Alert.alert("Submission failed", String(e));
     } finally {

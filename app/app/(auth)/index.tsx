@@ -21,11 +21,11 @@ export default function Splash() {
           run by an autonomous AI back-office.
         </Text>
         <View className="w-full mt-10">
-          <Button variant="gradient" label="Get Started" onPress={() => router.push("/(auth)/onboard")} />
+          <Button variant="gradient" label="Get Started" onPress={() => router.push("/app/(auth)/onboard")} />
           <Button
             label="I already have an account"
             variant="secondary"
-            onPress={() => router.push("/(auth)/login")}
+            onPress={() => router.push("/app/(auth)/login")}
           />
         </View>
       </View>

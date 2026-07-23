@@ -14,6 +14,10 @@ export default function Onboard() {
   const [handle, setHandle] = useState("");
   const [businessType, setBusinessType] = useState("trading");
   const [currency, setCurrency] = useState("AED");
+  const [code, setCode] = useState("");
+  const [confirmCode, setConfirmCode] = useState("");
+
+  const codeValid = code.length === 6 && code === confirmCode;
 
   const submit = async () => {
     try {
@@ -23,8 +27,9 @@ export default function Onboard() {
         business_type: businessType,
         country: "UAE",
         home_currency: currency,
+        access_code: code,
       });
-      router.replace("/(tabs)/account");
+      router.replace("/app/(tabs)/account");
     } catch (e) {
       Alert.alert("Registration failed", String(e));
     }
@@ -74,12 +79,38 @@ export default function Onboard() {
         ))}
       </View>
 
+      <Label>Create a 6-digit security code</Label>
+      <Text className="text-muted text-xs -mt-1 mb-1">
+        You'll use this with your handle to sign in — like a debit card PIN.
+      </Text>
+      <Input
+        value={code}
+        onChangeText={(v) => setCode(v.replace(/\D/g, "").slice(0, 6))}
+        placeholder="••••••"
+        keyboardType="number-pad"
+        secureTextEntry
+        maxLength={6}
+      />
+
+      <Label>Confirm security code</Label>
+      <Input
+        value={confirmCode}
+        onChangeText={(v) => setConfirmCode(v.replace(/\D/g, "").slice(0, 6))}
+        placeholder="••••••"
+        keyboardType="number-pad"
+        secureTextEntry
+        maxLength={6}
+      />
+      {confirmCode.length === 6 && code !== confirmCode && (
+        <Text className="text-danger text-xs mt-1.5">Codes don't match.</Text>
+      )}
+
       <Button
         variant="gradient"
         label="Create Account"
         onPress={submit}
         loading={loading}
-        disabled={!name.trim() || handle.trim().length < 3}
+        disabled={!name.trim() || handle.trim().length < 3 || !codeValid}
       />
     </Screen>
   );

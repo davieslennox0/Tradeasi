@@ -23,10 +23,10 @@ export default function PayTab() {
     <Screen>
       <View className="flex-row gap-3">
         <View className="flex-1">
-          <Button icon="send" label="Send Payment" onPress={() => router.push("/send")} />
+          <Button icon="send" label="Send Payment" onPress={() => router.push("/app/send")} />
         </View>
         <View className="flex-1">
-          <Button icon="file-plus" label="New Contract" variant="secondary" onPress={() => router.push("/contract-new")} />
+          <Button icon="file-plus" label="New Contract" variant="secondary" onPress={() => router.push("/app/contract-new")} />
         </View>
       </View>
 
@@ -41,7 +41,7 @@ export default function PayTab() {
         <ContractCard
           key={c.id}
           contract={c}
-          onPress={() => router.push({ pathname: "/contract-detail", params: { id: c.id } })}
+          onPress={() => router.push({ pathname: "/app/contract-detail", params: { id: c.id } })}
         />
       ))}
 

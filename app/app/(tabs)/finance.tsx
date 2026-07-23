@@ -24,7 +24,7 @@ export default function FinanceTab() {
 
   return (
     <Screen>
-      <TouchableOpacity onPress={() => router.push("/credit-passport")} activeOpacity={0.8}>
+      <TouchableOpacity onPress={() => router.push("/app/credit-passport")} activeOpacity={0.8}>
         <Card className="items-center py-6">
           <Text className="text-muted text-sm self-start mb-2">Credit Score</Text>
           <CreditMeter score={credit?.score ?? 500} />
@@ -34,7 +34,7 @@ export default function FinanceTab() {
         </Card>
       </TouchableOpacity>
 
-      <Button variant="gradient" icon="plus" label="New Invoice Advance" onPress={() => router.push("/invoice-new")} />
+      <Button variant="gradient" icon="plus" label="New Invoice Advance" onPress={() => router.push("/app/invoice-new")} />
 
       <SectionLabel>Active Invoices</SectionLabel>
       {active.length === 0 && <Text className="text-muted text-sm">No active invoices.</Text>}
@@ -42,7 +42,7 @@ export default function FinanceTab() {
         <InvoiceCard
           key={inv.id}
           invoice={inv}
-          onPress={() => router.push({ pathname: "/invoice-detail", params: { id: inv.id } })}
+          onPress={() => router.push({ pathname: "/app/invoice-detail", params: { id: inv.id } })}
         />
       ))}
 
@@ -53,7 +53,7 @@ export default function FinanceTab() {
             <InvoiceCard
               key={inv.id}
               invoice={inv}
-              onPress={() => router.push({ pathname: "/invoice-detail", params: { id: inv.id } })}
+              onPress={() => router.push({ pathname: "/app/invoice-detail", params: { id: inv.id } })}
             />
           ))}
         </View>

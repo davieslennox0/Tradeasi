@@ -41,7 +41,8 @@ The vault still needs pool liquidity via `fundPool()` before it can pay out adva
 ## Repo layout
 
 ```
-app/          Expo screens (auth flow, 5 tabs, send/receive/invoice/contract/dispute/fx/credit)
+app/          app/index.tsx = public marketing site (web root "/"); app/app/ = the product
+              (auth flow, 5 tabs, send/receive/invoice/contract/dispute/fx/credit) at "/app"
 components/   BalanceCard, CreditMeter (arc gauge), EscrowTimeline, InvoiceCard, …
 contracts/    TradeasiAccount / Vault / Stream / Credit / Yield (.sol) + deploy script
 lib/          arc (viem), circle, gateway, cctp, stablefx, usyc, nanopayments, agent
